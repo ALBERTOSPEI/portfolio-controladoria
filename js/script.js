@@ -23,14 +23,11 @@ themeToggle.addEventListener("click", () => {
   themeToggle.setAttribute("aria-label", lightEnabled ? "Ativar tema escuro" : "Ativar tema claro");
   themeToggle.textContent = lightEnabled ? "☾" : "☼";
 });
-
-// Validação em JavaScript e simulação de envio (não transmite dados a um servidor).
+// Validação dos campos e envio real do formulário.
 const form = document.getElementById("contactForm");
 const feedback = document.getElementById("formFeedback");
 
 form.addEventListener("submit", (event) => {
-  event.preventDefault();
-
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const message = document.getElementById("message").value.trim();
@@ -46,24 +43,25 @@ form.addEventListener("submit", (event) => {
     document.getElementById("nameError").textContent = "Informe seu nome.";
     valid = false;
   }
+
   if (!email || !emailPattern.test(email)) {
     document.getElementById("emailError").textContent = "Informe um e-mail válido.";
     valid = false;
   }
+
   if (!message) {
     document.getElementById("messageError").textContent = "Escreva uma mensagem.";
     valid = false;
   }
 
   if (!valid) {
+    event.preventDefault();
     feedback.textContent = "Revise os campos indicados.";
     feedback.style.color = "#b42318";
     return;
   }
 
-  form.reset();
-  feedback.textContent = "Mensagem enviada com sucesso! (simulação acadêmica)";
-  feedback.style.color = "#16794b";
+  // Formulário válido: permite o envio ao FormSubmit.
 });
 
 // Atualiza automaticamente o ano do rodapé.
